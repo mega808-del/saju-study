@@ -1,0 +1,1222 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6efe0">
+<title>명리 기초 수첩</title>
+<style>
+:root{
+  --paper:#f6efe0; --card:#fffdf6; --ink:#171310; --ink2:#5b4c3a; --line:#ddcfb2;
+  --line2:#c9b795; --mask:#e9dcc0; --maskink:#9a7a3f;
+  --seal:#a8231b; --seal2:#c93b2f; --sealsoft:#f7e6e2;
+  --tip:#fbf3df; --ok:#15803d; --okbg:#e7f5ea; --no:#b91c1c; --nobg:#fbe9e7;
+  --mok:#16a34a; --hwa:#dc2626; --to:#eab308; --geum:#94a3b8; --su:#18181b;
+  --shadow:0 1px 0 rgba(80,55,20,.04), 0 10px 24px -18px rgba(70,45,10,.5);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#15120e; --card:#1e1a15; --ink:#f6efe0; --ink2:#c4b49a; --line:#3a3227; --line2:#4b4031;
+    --mask:#3b3225; --maskink:#d8b878; --seal:#e0503f; --seal2:#ef6a58; --sealsoft:#3a211d;
+    --tip:#241f16; --ok:#7ee2a8; --okbg:#17301f; --no:#ff9b90; --nobg:#341a17;
+    --geum:#cbd5e1; --su:#e7e3d8;
+    --shadow:0 1px 0 rgba(0,0,0,.4), 0 10px 24px -18px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0}
+body{
+  font-family:Pretendard,system-ui,-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  background:var(--paper);
+  background-image:
+    radial-gradient(120% 60% at 15% 0%, rgba(255,255,255,.55), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(140,110,60,.045) 0 1px, transparent 1px 5px);
+  color:var(--ink); font-size:17px; line-height:1.62;
+  padding-bottom:calc(30px + env(safe-area-inset-bottom));
+  overflow-wrap:anywhere; word-break:keep-all;
+}
+@media (prefers-color-scheme: dark){
+  body{background-image:radial-gradient(120% 60% at 15% 0%, rgba(255,255,255,.04), transparent 60%);}
+  .tabs button.on,.wbtn.on{background:var(--seal);border-color:var(--seal);color:#fff}
+  .tabs button.on .n{background:rgba(255,255,255,.28);color:#fff}
+}
+h1,h2,h3,h4{font-family:Hahmlet,serif;font-weight:800;letter-spacing:-.01em;margin:0}
+p{margin:0}
+[hidden]{display:none!important}
+.han{font-family:Hahmlet,serif}
+
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+
+/* ── header ── */
+.headwrap{
+  position:sticky; top:0; z-index:30;
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 6px 14px -14px rgba(60,40,10,.6);
+  padding-top:env(safe-area-inset-top);
+}
+.brand{display:flex;align-items:center;gap:11px;padding:11px 0 8px}
+.seal{
+  flex:none;width:38px;height:38px;border-radius:9px;background:var(--seal);color:#fff;
+  font-family:Hahmlet,serif;font-size:23px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 0 rgba(0,0,0,.18), inset 0 0 0 2px rgba(255,255,255,.18);
+  transform:rotate(-3deg);
+}
+.brandtxt{min-width:0;flex:1}
+.brandtxt h1{font-size:21px;line-height:1.2}
+.brandtxt .sub{font-size:12.5px;color:var(--ink2);line-height:1.35;margin-top:2px}
+.prog{display:flex;align-items:center;gap:4px;flex:none}
+.dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--line2);background:transparent}
+.dot.on{background:var(--seal);border-color:var(--seal)}
+.progtext{font-size:12.5px;font-weight:700;color:var(--ink2);margin-left:5px;min-width:26px;text-align:right}
+
+.tabs{
+  display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;
+  padding:0 0 10px;margin:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{
+  flex:none;font:inherit;font-size:14.5px;font-weight:700;letter-spacing:-.02em;
+  color:var(--ink2);background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:8px 13px;white-space:nowrap;cursor:pointer;
+  display:flex;align-items:center;gap:6px;
+}
+.tabs button .n{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:19px;height:19px;border-radius:50%;background:var(--line);
+  font-size:12px;font-weight:800;color:var(--ink);
+}
+.tabs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tabs button.on .n{background:rgba(255,255,255,.24);color:#fff}
+.tabs button.qt.on{background:var(--seal);border-color:var(--seal)}
+
+/* ── section ── */
+main{padding-top:14px}
+.sec-head{display:flex;align-items:flex-start;flex-wrap:wrap;gap:8px 11px;margin:6px 0 2px}
+.sec-head .no{
+  flex:none;width:31px;height:31px;border-radius:50%;
+  background:var(--sealsoft);color:var(--seal);border:1.5px solid var(--seal);
+  font-family:Hahmlet,serif;font-weight:800;font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+}
+.sec-head h2{font-size:22px;line-height:1.3;padding-top:2px;flex:1;min-width:0;letter-spacing:-.03em}
+.maskrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:9px 0 0}
+.maskrow .hint{font-size:13.5px;color:var(--ink2);line-height:1.4}
+.maskbtn{
+  flex:none;margin-left:auto;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+  border-radius:9px;padding:7px 10px;border:1.5px solid var(--line2);
+  background:var(--card);color:var(--ink2);
+}
+.maskbtn[aria-pressed="true"]{background:var(--seal);border-color:var(--seal);color:#fff}
+.lead{margin:9px 0 4px;font-size:16.5px;color:var(--ink2);line-height:1.68}
+section.tab{padding-bottom:10px}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:15px;
+  padding:14px 14px 15px;margin:13px 0;box-shadow:var(--shadow);
+}
+.card h3{font-size:17.5px;display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.card h3::before{content:"";width:3px;height:16px;border-radius:2px;background:var(--seal);flex:none}
+.card .note{font-size:15.5px;color:var(--ink2);margin-top:6px;line-height:1.66}
+.card h4{font-size:15.5px;margin:14px 0 6px;color:var(--ink)}
+.tip{
+  margin-top:10px;background:var(--tip);border:1px dashed var(--line2);
+  border-radius:11px;padding:10px 12px;font-size:15.5px;line-height:1.62;
+}
+.tip b{color:var(--seal)}
+
+/* ── tables ── */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px -4px 2px;padding:0 4px}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}
+thead th{
+  background:#efe4cc;color:var(--ink);font-weight:800;font-size:14.5px;
+  text-align:center;padding:8px 5px;border-bottom:1.5px solid var(--line2);
+  white-space:nowrap;
+}
+@media (prefers-color-scheme: dark){ thead th{background:#2b2419} }
+tbody td{
+  padding:9px 6px;border-bottom:1px solid var(--line);
+  text-align:center;vertical-align:middle;
+}
+tbody tr:last-child td{border-bottom:none}
+tbody tr.grp td{
+  background:var(--tip);text-align:left;font-weight:800;font-size:14.5px;
+  color:var(--seal);letter-spacing:.02em;padding:7px 9px;
+}
+td.lab{text-align:left;font-weight:700;white-space:nowrap}
+td.wide{text-align:left;font-size:15.5px;line-height:1.5}
+td.num{font-weight:800;color:var(--ink2);font-size:14px;width:34px}
+.chip{
+  display:inline-block;min-width:1.7em;padding:1px 5px;border-radius:6px;
+  font-family:Hahmlet,serif;font-weight:800;font-size:15px;line-height:1.5;text-align:center;
+}
+.c-mok{background:#16a34a;color:#fff}
+.c-hwa{background:#dc2626;color:#fff}
+.c-to{background:#eab308;color:#111827}
+.c-geum{background:#f8fafc;color:#111827;box-shadow:inset 0 0 0 1px #a9b4c2}
+.c-su{background:#18181b;color:#fff}
+@media (prefers-color-scheme: dark){ .c-su{background:#e7e3d8;color:#15120e} .c-geum{background:#0f172a;color:#f1f5f9;box-shadow:inset 0 0 0 1px #64748b} }
+.big{font-size:17px;font-weight:800}
+.small{font-size:14.5px;color:var(--ink2)}
+
+/* ── mask / reveal ── */
+.a{display:inline-block;position:relative;border-radius:5px;padding:0 3px;margin:-1px -1px}
+.masked .a:not(.open){
+  background:var(--mask);color:transparent;cursor:pointer;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.04);
+}
+.masked .a:not(.open)>*{visibility:hidden}
+.masked .a:not(.open)::after{
+  content:"?";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:var(--maskink);font-weight:800;font-size:.9em;
+}
+.masked .a.open{background:var(--tip);box-shadow:inset 0 0 0 1px var(--line2)}
+
+/* ── wheel ── */
+.wheelbox{margin:6px 0 0}
+.wheel{width:100%;max-width:330px;display:block;margin:2px auto}
+.wheel text{font-family:Hahmlet,serif;font-weight:800;font-size:17px;fill:var(--ink)}
+.sk-mok{stroke:var(--mok)} .sk-hwa{stroke:var(--hwa)} .sk-to{stroke:var(--to)} .sk-geum{stroke:var(--geum)} .sk-su{stroke:var(--su)}
+.fk-mok{fill:var(--mok)} .fk-hwa{fill:var(--hwa)} .fk-to{fill:var(--to)} .fk-geum{fill:var(--geum)} .fk-su{fill:var(--su)}
+.wbtnrow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:2px 0 4px}
+.wbtn{
+  font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;border-radius:8px;
+  padding:6px 11px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink2);
+}
+.wbtn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.wcap{font-size:15px;color:var(--ink2);text-align:center;line-height:1.6;margin-top:2px;min-height:44px}
+
+#t5b td:nth-child(1){width:21%}
+#t5b td:nth-child(2){width:39%}
+#t5b td:nth-child(3){width:40%}
+
+/* ── buttons ── */
+.btn{
+  font:inherit;font-size:16px;font-weight:800;cursor:pointer;border-radius:11px;
+  padding:11px 16px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink);
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+}
+.btn.seal{background:var(--seal);border-color:var(--seal);color:#fff}
+.btn.ghost{background:transparent}
+.btn.block{width:100%}
+.donebar{margin:16px 0 6px}
+.btn.done{background:var(--sealsoft);border-color:var(--seal);color:var(--seal)}
+.btn.done::before{content:"✓ ";font-weight:900}
+
+/* ── quiz ── */
+.qchips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.qchips::-webkit-scrollbar{display:none}
+.qchip{
+  flex:none;font:inherit;font-size:14px;font-weight:800;cursor:pointer;
+  padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--card);color:var(--ink2);white-space:nowrap;
+}
+.qchip.on{background:var(--seal);border-color:var(--seal);color:#fff}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:800;color:var(--ink2)}
+.qtop .mod{color:var(--seal)}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 14px}
+.bar i{display:block;height:100%;background:var(--seal);transition:width .25s ease}
+.qtext{font-size:19px;font-weight:800;line-height:1.5;font-family:Hahmlet,serif;letter-spacing:-.01em}
+.opt{
+  width:100%;text-align:left;font:inherit;font-size:16.5px;line-height:1.45;
+  display:flex;gap:10px;align-items:flex-start;
+  padding:12px 13px;margin:9px 0;border-radius:12px;
+  border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;
+}
+.opt .k{
+  flex:none;width:24px;height:24px;border-radius:50%;background:var(--line);
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;margin-top:1px;
+}
+.opt.correct{border-color:var(--ok);background:var(--okbg)}
+.opt.correct .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--no);background:var(--nobg)}
+.opt.wrong .k{background:var(--no);color:#fff}
+.opt[disabled]{cursor:default;opacity:.62}
+.opt.correct[disabled],.opt.wrong[disabled]{opacity:1}
+.fb{
+  margin-top:6px;border-left:3px solid var(--seal);background:var(--tip);
+  border-radius:0 11px 11px 0;padding:11px 13px;font-size:15.5px;line-height:1.68;
+}
+.fb b{color:var(--seal)}
+.fb .res{font-weight:800;font-size:15.5px;display:block;margin-bottom:3px}
+.fb .res.y{color:var(--ok)} .fb .res.n{color:var(--no)}
+.qnav{display:flex;gap:8px;margin-top:14px}
+.qnav .btn{flex:1}
+.scorebox{text-align:center;padding:8px 0 4px}
+.scorebig{font-family:Hahmlet,serif;font-size:52px;font-weight:800;line-height:1.05;color:var(--seal)}
+.scoresub{font-size:15.5px;color:var(--ink2);margin-top:4px}
+.rank{
+  display:inline-block;margin-top:10px;padding:5px 14px;border-radius:999px;
+  background:var(--sealsoft);color:var(--seal);font-weight:800;font-size:14.5px;
+  border:1px solid var(--seal);
+}
+.modrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.modrow:last-child{border-bottom:none}
+.modrow b{font-variant-numeric:tabular-nums}
+.wrongcard{border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:9px 0;background:var(--card)}
+.wrongcard .wq{font-weight:800;font-size:15.5px;line-height:1.5}
+.wrongcard .wa{font-size:14.5px;margin-top:6px;line-height:1.55}
+.wrongcard .wa .no{color:var(--no)} .wrongcard .wa .ok{color:var(--ok)}
+.wrongcard .we{font-size:14.5px;color:var(--ink2);margin-top:5px;line-height:1.55}
+.bestrow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.bestrow:last-child{border-bottom:none}
+.bestrow span:first-child{color:var(--ink2)}
+.bestrow b{font-variant-numeric:tabular-nums}
+
+footer{margin:22px 0 8px;text-align:center;font-size:13px;color:var(--ink2);line-height:1.6}
+.sep{height:1px;background:var(--line);margin:16px 0}
+
+@media (min-width:760px){
+  body{font-size:18px}
+  .brandtxt h1{font-size:24px}
+  .sec-head h2{font-size:25px}
+  table{font-size:17px}
+  thead th{font-size:15.5px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}
+  .qtext{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="headwrap">
+  <div class="brand">
+    <span class="seal" aria-hidden="true">命</span>
+    <div class="brandtxt">
+      <h1>명리 기초 수첩</h1>
+      <p class="sub">6단원 요약 · 마지막에 퀴즈</p>
+    </div>
+    <div class="prog" id="prog" aria-label="학습 진도"></div>
+    <span class="progtext" id="progtext">0/6</span>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="단원 선택"></nav>
+</header>
+
+<main>
+
+<!-- 1 -->
+<section class="tab" id="s1">
+  <div class="sec-head">
+    <span class="no">1</span>
+    <h2>음양오행 · 계절 · 방향</h2>
+  </div>
+  <p class="lead">명리학은 결국 <b>다섯 가지 기운이 계절을 따라 도는 것</b>을 읽는 공부예요. 배속을 먼저 외우고, 왜 그렇게 붙었는지 원리를 붙이면 훨씬 오래 남습니다.</p>
+  <div class="maskrow"><span class="hint">표를 가리고 답을 맞혀 보세요</span><button class="maskbtn" data-mask="s1" aria-pressed="false">정답 가리기</button></div>
+
+  <div class="card">
+    <h3>음양 — 세상을 두 갈래로 보는 눈</h3>
+    <p class="note">음양은 좋고 나쁨이 아니라 서로를 만들어 주는 짝이에요. 해가 지면 달이 뜨고, 낮이 있어 밤이 있듯이, 하나가 있으면 반대쪽이 함께 있어요. 명리에서는 <b>홀수·밝음·움직임을 양</b>, <b>짝수·어둠·고요함을 음</b>으로 봅니다.</p>
+    <div id="t1b"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>오행 배속 ① 계절·방위·색</h3>
+      <div id="t1a"></div>
+      <p class="note">토(土)만 계절 하나를 갖지 않고, <b>계절과 계절 사이(환절기)</b>와 <b>가운데</b>를 맡아요.</p>
+    </div>
+    <div class="card">
+      <h3>오행 배속 ② 수·장부·덕목</h3>
+      <div id="t1c"></div>
+      <p class="note">1·6 수, 2·7 화, 3·8 목, 4·9 금, 5·10 토 — 앞 숫자만 외우면 뒤 숫자는 5를 더한 값이에요.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>오행의 원리 — 상생과 상극</h3>
+    <p class="note">오행은 나무·불·흙·쇠·물이라는 물질 목록이 아니라 <b>기운이 자라고, 피고, 맺고, 굳고, 갈무리되는 다섯 단계</b>예요. 봄에 싹이 트고(목) 여름에 꽃이 피고(화) 환절기에 열매를 맺고(토) 가을에 단단해지고(금) 겨울에 갈무리하는(수) 한 해의 흐름과 같아요.</p>
+    <div id="t1d"></div>
+    <div class="tip"><b>외우는 법</b> — 상생은 <b>이웃</b>(바로 다음), 상극은 <b>한 칸 건너</b>. 종이에 오행을 원으로 그려 놓고 오각별을 그리면 상극이 저절로 보여요. 상극은 나쁜 것이 아니라 기운이 지나치지 않게 조절하는 장치예요.</div>
+  </div>
+
+  <div class="donebar"><button class="btn seal block" data-done="1">이 단원 외웠어요</button></div>
+</section>
+
+<!-- 2 -->
+<section class="tab" id="s2" hidden>
+  <div class="sec-head">
+    <span class="no">2</span>
+    <h2>천간 · 지지</h2>
+  </div>
+  <p class="lead">하늘의 기운을 열 글자(천간), 땅의 자리를 열두 글자(지지)로 적은 것이 간지예요. 천간은 <b>드러난 마음과 성격</b>, 지지는 <b>현실의 조건과 환경</b>으로 읽습니다.</p>
+  <div class="maskrow"><span class="hint">가린 칸을 누르면 하나씩 열려요</span><button class="maskbtn" data-mask="s2" aria-pressed="false">정답 가리기</button></div>
+
+  <div class="card">
+    <h3>10천간 — 음양·오행·물상</h3>
+    <div id="t2a"></div>
+    <div class="tip"><b>외우는 법</b> — 양(甲丙戊庚壬)과 음(乙丁己辛癸)이 번갈아 와요. 1·3·5·7·9번째가 양, 2·4·6·8·10번째가 음이에요.</div>
+  </div>
+
+  <div class="card">
+    <h3>12지지 — 오행·계절·시각·띠</h3>
+    <div id="t2b"></div>
+    <p class="note">하루를 열둘로 나눈 것이 그대로 한 해를 열둘로 나눈 것과 겹쳐요. 子가 밤의 한복판이자 겨울의 한복판인 이유예요. 토(土)인 辰·未·戌·丑은 각 계절의 <b>마지막</b>에 놓여 환절기를 맡습니다.</p>
+    <div class="tip"><b>외우는 법</b> — 子寅辰午申戌이 양, 丑卯巳未酉亥가 음. 하나 걸러 양과 음이 바뀌어요.</div>
+  </div>
+
+  <div class="card">
+    <h3>천간합 — 여섯 칸 건너의 짝</h3>
+    <p class="note">10천간을 1번부터 10번까지 세어 보면 <b>여섯 칸 떨어진 글자끼리</b> 짝이 돼요. 甲(1)과 己(6), 乙(2)과 庚(7)처럼요. 짝이 된 두 글자는 서로 끌리면서 하나의 오행으로 변한다고 봅니다.</p>
+    <div id="t2c"></div>
+  </div>
+
+  <div class="card">
+    <h3>삼합과 방합 — 원 위에서 손잡는 법</h3>
+    <p class="note">12지지를 계절 순서로 원에 놓으면 서로 <b>120도씩 떨어진 세 글자</b>가 모여 하나의 기운을 만들어요. 이것이 삼합이에요. 가운데 자리(子·午·卯·酉)가 그 기운의 중심이고 앞뒤 둘이 힘을 보태요. 그래서 삼합은 <b>서로 다른 계절의 글자 셋이 힘을 모으는 결합</b>이에요.</p>
+    <p class="note">방합은 반대로 <b>같은 계절에 나란히 붙은 세 글자</b>예요. 삼합이 다른 계절이 손잡는 것이라면, 방합은 한 계절이 뭉치는 것이에요.</p>
+    <div id="t2d"></div>
+    <div id="t2e"></div>
+  </div>
+
+  <div class="card">
+    <h3>육합 — 서로 끌어당기는 여섯 쌍</h3>
+    <div id="t2f"></div>
+    <p class="note">이 짝을 외워 두면 3단원의 <b>해(害)</b>가 왜 그렇게 짝지어지는지 저절로 풀려요.</p>
+  </div>
+
+  <div class="donebar"><button class="btn seal block" data-done="2">이 단원 외웠어요</button></div>
+</section>
+
+<!-- 3 -->
+<section class="tab" id="s3" hidden>
+  <div class="sec-head">
+    <span class="no">3</span>
+    <h2>형 · 충 · 파 · 해</h2>
+  </div>
+  <p class="lead">글자끼리 부딪히고 어긋나는 관계를 다섯 이름으로 나눠 부릅니다. 이름만 외우면 금방 잊으니, <b>왜 그 자리에서 부딪히는지</b>를 그림으로 익혀 두세요.</p>
+  <div class="maskrow"><span class="hint">관계의 짝을 가리고 외워 보세요</span><button class="maskbtn" data-mask="s3" aria-pressed="false">정답 가리기</button></div>
+
+  <div class="card">
+    <h3>12지지 원도로 보는 관계</h3>
+    <div class="wheelbox">
+      <div class="wbtnrow" id="wbtns"></div>
+      <div id="wsvg"></div>
+      <p class="wcap" id="wcap"></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>6충 — 정반대에서 부딪힘</h3>
+    <p class="note">12지지를 계절 순서로 원에 놓으면 <b>여섯 칸(180도) 건너가 정확히 정반대</b>가 돼요. 겨울 한복판과 여름 한복판, 봄의 시작과 가을의 시작이 정면으로 부딪히는 것이 충이에요.</p>
+    <div id="t3a"></div>
+    <div class="tip"><b>외우는 법</b> — 子午 · 丑未 · 寅申 · 卯酉 · 辰戌 · 巳亥. 여섯 칸 건너가 정반대.</div>
+  </div>
+
+  <div class="card">
+    <h3>3형 — 안에서 새는 상처</h3>
+    <p class="note">형(刑)은 서로를 벌하는 관계예요. 눈에 보이는 사건인 충보다 <b>안쪽에서 새는 상처</b>에 가까워요. 寅巳申은 巳가 寅을 낳아 주고 申과는 합이 되는데, 寅과 申은원래 충이에요. 서로 돕고 합하면서도 부딪히는 자리라 <b>은혜를 모르는 형(無恩之刑)</b>이라 불러요.</p>
+    <p class="note">丑戌未는 土끼리 힘을 겨루다 서로를 밀어내는 자리(恃勢之刑), 子卯는 예의 없이 스치는 자리(無禮之刑)예요. 辰·午·酉·亥는 자기 안에서 부딪히는 자형(自刑)이에요.</p>
+    <div id="t3b"></div>
+  </div>
+
+  <div class="card">
+    <h3>6파 · 6해 · 원진</h3>
+    <p class="note"><b>파(破)</b>는 합이 깨지는 것, <b>해(害)</b>는 뒤에서 은근히 해치는 것이에요. 해는 육합의 짝을 가운데에서 흔드는 글자로 만들어져요. 子丑이 합인데 未가 와서 丑을 충하면, 子 입장에서는 짝이 흔들리니 未가 해가 돼요. 이렇게 하나씩 짚으면 6해가 전부 설명돼요.</p>
+    <p class="note"><b>원진(怨嗔)</b>은 이유를 알 수 없이 서로 미워지는 감정의 앙금이에요. 같은 子未·丑午라도 해는 사건, 원진은 감정으로 읽어요.</p>
+    <div id="t3c"></div>
+  </div>
+
+  <div class="card">
+    <h3>구분 포인트</h3>
+    <div id="t3d"></div>
+    <div class="tip"><b>조심</b> — 충·형이 있다고 무조건 나쁜 게 아니에요. 충은 변화를 만들고, 형은 매를 벌어 성취하는 힘이 되기도 해요. <b>어느 자리에 있는지, 전체 균형이 어떤지</b>를 함께 봐야 합니다.</div>
+  </div>
+
+  <div class="donebar"><button class="btn seal block" data-done="3">이 단원 외웠어요</button></div>
+</section>
+
+<!-- 4 -->
+<section class="tab" id="s4" hidden>
+  <div class="sec-head">
+    <span class="no">4</span>
+    <h2>지장간</h2>
+  </div>
+  <p class="lead">지지 안에 숨어 있는 천간을 지장간이라고 해요. 지지는 <b>계절의 한 달(30일 남짓) 구간</b>인데, 계절은 딱 끊기지 않고 넘어가요. 그래서 한 지지 안에 앞 계절 기운과 다음 계절 기운이 함께 들어 있습니다.</p>
+  <div class="maskrow"><span class="hint">여기·중기·본기를 가려 봅니다</span><button class="maskbtn" data-mask="s4" aria-pressed="false">정답 가리기</button></div>
+
+  <div class="card">
+    <h3>왜 세 글자가 겹쳐 있을까</h3>
+    <p class="note">한 지지를 30일로 보면 <b>초기 7일쯤은 앞 계절 기운(여기)</b>, <b>중기 7일쯤은 다음 계절 기운(중기)</b>, <b>나머지 16일쯤은 그 계절의 기운(본기)</b>이 자리를 지켜요. 날짜 배분은 유파에 따라 조금 달라요.</p>
+    <p class="note">토(土)가 환절기를 맡으므로 寅·巳·申·亥 같은 <b>계절이 시작하는 지지</b>에도 戊土가 여기로 붙어 있어요. 반대로 辰·戌·丑·未는 土가 본기이면서 앞 계절 기운이 여기로 남고, 그 오행을 갈무리하는 <b>묘고(墓庫)</b>가 됩니다.</p>
+    <div class="tip"><b>외우는 법</b> — 寅申巳亥(사생지)에는 모두 <b>戊</b>가 여기로 붙어요. 子·卯·酉는 두 글자, 午만 丙·己·丁 세 글자예요.</div>
+  </div>
+
+  <div class="card">
+    <h3>12지지 지장간 표</h3>
+    <div id="t4a"></div>
+  </div>
+
+  <div class="card">
+    <h3>辰戌丑未는 무엇을 갈무리하나</h3>
+    <p class="note">계절의 끝에서 그 기운이 흩어지지 않고 묻혀 있는 자리가 묘고예요. 그래서 辰에는 겨울 물이, 未에는 봄 나무가, 戌에는 여름 불이, 丑에는 가을 쇠가 갈무리되어 있어요.</p>
+    <div id="t4b"></div>
+  </div>
+
+  <div class="donebar"><button class="btn seal block" data-done="4">이 단원 외웠어요</button></div>
+</section>
+
+<!-- 5 -->
+<section class="tab" id="s5" hidden>
+  <div class="sec-head">
+    <span class="no">5</span>
+    <h2>십성(10성)</h2>
+  </div>
+  <p class="lead">십성은 <b>나(일간)를 기준으로</b> 다른 글자와의 관계를 열 가지 이름으로 부르는 것이에요. 두 축만 잡으면 전부 만들어집니다 — <b>오행의 생극 다섯 가지 × 음양이 같은지 다른지 둘</b>.</p>
+  <div class="maskrow"><span class="hint">십성 이름을 가리고 맞혀 보세요</span><button class="maskbtn" data-mask="s5" aria-pressed="false">정답 가리기</button></div>
+
+  <div class="card">
+    <h3>십성이 만들어지는 원리</h3>
+    <p class="note">나와 같은 오행이면 비겁, 내가 낳아 주면 식상, 내가 거두면 재성, 나를 누르면 관성, 나를 키워 주면 인성이에요. 여기에 <b>음양이 같으면 편(偏), 다르면 정(正)</b>을 붙여요. (비겁만 비견·겁재로 나뉘어요.)</p>
+    <div id="t5a"></div>
+    <div class="tip"><b>순환</b> — 비겁 → 식상 → 재성 → 관성 → 인성 → 다시 비겁. 오행의 상생 고리와 똑같이 한 바퀴 돌아요.</div>
+  </div>
+
+  <div class="card">
+    <h3>열 가지 이름과 일상어 뜻</h3>
+    <div id="t5b"></div>
+    <p class="note">이름에 좋고 나쁨은 없어요. 편관도 잘 쓰면 권한이 되고, 정인이 많으면 공부가 깊어지지만 결정을 미루기도 해요. <b>역할</b>로 읽는 것이 핵심이에요.</p>
+  </div>
+
+  <div class="card">
+    <h3>예시 — 甲 일간이면 이렇게 붙어요</h3>
+    <p class="note">甲은 양의 나무예요. 그래서 甲을 기준으로 열 천간이 아래처럼 정리돼요. 다른 일간도 같은 방식으로 세어 보면 돼요.</p>
+    <div id="t5c"></div>
+  </div>
+
+  <div class="donebar"><button class="btn seal block" data-done="5">이 단원 외웠어요</button></div>
+</section>
+
+<!-- 6 -->
+<section class="tab" id="s6" hidden>
+  <div class="sec-head">
+    <span class="no">6</span>
+    <h2>12운성 · 대운 · 세운</h2>
+  </div>
+  <p class="lead">한 기운이 태어나 자라고, 쇠하고, 다시 잉태되기까지의 열두 단계가 12운성이에요. 그 위에 <b>10년짜리 큰 흐름(대운)</b>과 <b>해마다 오는 흐름(세운)</b>이 겹칩니다.</p>
+  <div class="maskrow"><span class="hint">장생 자리를 가리고 외워 보세요</span><button class="maskbtn" data-mask="s6" aria-pressed="false">정답 가리기</button></div>
+
+  <div class="card">
+    <h3>12운성 — 사람의 한살이에 빗댄 열두 단계</h3>
+    <div id="t6a"></div>
+    <div class="tip"><b>외우는 법</b> — 장생에서 12칸. <b>양간은 앞으로(순행), 음간은 뒤로(역행)</b>. 장생 자리만 알면 나머지는 저절로 나와요.</div>
+  </div>
+
+  <div class="card">
+    <h3>10천간의 장생·건록·제왕·묘</h3>
+    <p class="note">장생(태어남) · 건록(관직에 오름) · 제왕(정점) · 묘(갈무리). 이 네 자리만 외우면 12칸이 그려져요. 건록은 장생에서 3칸, 제왕은 4칸, 묘는 8칸 떨어져 있어요.</p>
+    <div id="t6b"></div>
+  </div>
+
+  <div class="card">
+    <h3>대운 — 10년마다 바뀌는 큰 계절</h3>
+    <p class="note">대운은 <b>월주에서 출발</b>해 10년마다 다음 간지(순행) 또는 이전 간지(역행)로 옮겨 가요. 방향은 <b>년간의 음양과 성별</b>로 정해집니다.</p>
+    <div id="t6c"></div>
+    <p class="note"><b>대운수</b>는 출생일에서 절기까지의 날짜를 3으로 나눠요. 3일이 1년, 1일이 4개월이에요. 순행이면 다음 절기까지, 역행이면 이전 절기까지 세요.</p>
+    <p class="note">대운이 절기 기준인 까닭은 사주의 월주가 절기로 바뀌기 때문이에요. 양력 1월 1일이 아니라 <b>입춘</b>이 한 해의 시작이에요.</p>
+  </div>
+
+  <div class="card">
+    <h3>세운 — 해마다 오는 간지</h3>
+    <div id="t6d"></div>
+    <p class="note">계산법은 간단해요. 천간은 <b>(연도 − 4) ÷ 10의 나머지</b>(0=甲, 1=乙 …), 지지는 <b>(연도 − 4) ÷ 12의 나머지</b>(0=子, 1=丑 …)예요. 세운은 입춘부터 그해 간지로 바뀌어요.</p>
+    <p class="note">대운이 10년짜리 큰 물줄기라면, 세운은 그해의 날씨예요. 그래서 <b>대운 안에서 세운을 함께</b> 봅니다.</p>
+  </div>
+
+  <div class="card">
+    <h3>월건 — 달의 간지는 절기로 정해져요</h3>
+    <p class="note">입춘부터 寅월, 경칩부터 卯월, 청명부터 辰월 … 이렇게 <b>12절</b>(입춘·경칩·청명·입하·망종·소서·입추·백로·한로·입동·대설·소한)이 각 달의 시작이에요. 寅월의 천간은 년간에 따라 아래처럼 정해집니다.</p>
+    <div id="t6e"></div>
+  </div>
+
+  <div class="donebar"><button class="btn seal block" data-done="6">이 단원 외웠어요</button></div>
+</section>
+
+<!-- 7 quiz -->
+<section class="tab" id="s7" hidden>
+  <div class="sec-head">
+    <span class="no">7</span>
+    <h2>마무리 퀴즈</h2>
+  </div>
+  <p class="lead">6단원을 한 문제씩 확인해요. 답을 고르면 바로 정답과 원리 해설이 나옵니다. 틀린 문제는 원리까지 다시 읽고 넘어가세요.</p>
+  <div id="quizRoot"></div>
+</section>
+
+</main>
+
+<footer>
+  명리 기초 수첩 · 개인 학습용<br>
+  표의 답을 가리고 스스로 답해 보세요. 외운 단원은 진도에 도장이 찍혀요.
+</footer>
+</div>
+
+<script>
+"use strict";
+var $ = function(s,r){return (r||document).querySelector(s);};
+var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+
+var store = {
+  get: function(k,d){ try{ var v=localStorage.getItem(k); return v===null?d:v; }catch(e){ return d; } },
+  set: function(k,v){ try{ localStorage.setItem(k,v); }catch(e){} },
+  getJSON: function(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  setJSON: function(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+};
+
+var H2C = {'木':'mok','火':'hwa','土':'to','金':'geum','水':'su'};
+function chp(h){ return '<span class="chip c-'+H2C[h]+'">'+h+'</span>'; }
+function mk(v){ return {v:v,m:1}; }
+function tbl(cols, rows){
+  var h = '<div class="tw"><table>';
+  if(cols && cols.length){ h += '<thead><tr>'+cols.map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr></thead>'; }
+  h += '<tbody>';
+  rows.forEach(function(r){
+    if(r && r.g){ h += '<tr class="grp"><td colspan="'+(cols?cols.length:1)+'">'+r.g+'</td></tr>'; return; }
+    h += '<tr>';
+    r.forEach(function(c){
+      if(typeof c === 'string'){ h += '<td>'+c+'</td>'; return; }
+      if(c && c.h){ h += '<td class="'+(c.cls||'')+'">'+c.h+'</td>'; return; }
+      var v = (c && c.v!==undefined) ? c.v : '';
+      var cls = c && c.cls ? c.cls : '';
+      var inner = (c && c.m) ? '<span class="a">'+v+'</span>' : v;
+      h += '<td class="'+cls+'">'+inner+'</td>';
+    });
+    h += '</tr>';
+  });
+  return h + '</tbody></table></div>';
+}
+
+/* ───────── 1단원 ───────── */
+function renderS1(){
+  $('#t1b').innerHTML = tbl(['항목','양(陽)','음(陰)'], [
+    ['숫자', mk('홀수 1·3·5'), mk('짝수 2·4·6')],
+    ['하늘과 땅', mk('하늘'), mk('땅')],
+    ['밤과 낮', mk('낮'), mk('밤')],
+    ['빛', mk('밝음'), mk('어둠')],
+    ['성질', mk('강함·뻗음'), mk('부드러움·오므림')],
+    ['자리', mk('앞·위·겉'), mk('뒤·아래·속')],
+    ['움직임', mk('움직임'), mk('고요함')]
+  ]);
+  $('#t1a').innerHTML = tbl(['오행','계절','방위','색'], [
+    [chp('木')+' 목', mk('봄'), mk('동쪽'), mk('청(파랑)')],
+    [chp('火')+' 화', mk('여름'), mk('남쪽'), mk('적(빨강)')],
+    [chp('土')+' 토', mk('환절기'), mk('가운데'), mk('황(노랑)')],
+    [chp('金')+' 금', mk('가을'), mk('서쪽'), mk('백(흰색)')],
+    [chp('水')+' 수', mk('겨울'), mk('북쪽'), mk('흑(검정)')]
+  ]);
+  $('#t1c').innerHTML = tbl(['오행','수(하도)','장부','덕목'], [
+    [chp('木')+' 목', mk('3·8'), mk('간·담'), mk('仁 어질 인')],
+    [chp('火')+' 화', mk('2·7'), mk('심·소장'), mk('禮 예절 예')],
+    [chp('土')+' 토', mk('5·10'), mk('비·위'), mk('信 믿을 신')],
+    [chp('金')+' 금', mk('4·9'), mk('폐·대장'), mk('義 옳을 의')],
+    [chp('水')+' 수', mk('1·6'), mk('신·방광'), mk('智 지혜 지')]
+  ]);
+  $('#t1d').innerHTML = tbl(['자연 비유','관계'], [
+    {g:'상생 — 낳아 주는 관계'},
+    [{v:'나무가 타서 불이 된다',cls:'wide'}, mk('목생화')],
+    [{v:'불이 다 타고 남은 재가 흙이 된다',cls:'wide'}, mk('화생토')],
+    [{v:'흙 속에서 쇠가 만들어진다',cls:'wide'}, mk('토생금')],
+    [{v:'쇠에 물방울이 맺힌다',cls:'wide'}, mk('금생수')],
+    [{v:'물이 나무를 키운다',cls:'wide'}, mk('수생목')],
+    {g:'상극 — 누르고 조절하는 관계'},
+    [{v:'나무뿌리가 흙을 파고든다',cls:'wide'}, mk('목극토')],
+    [{v:'흙이 물길을 막는다',cls:'wide'}, mk('토극수')],
+    [{v:'물이 불을 끈다',cls:'wide'}, mk('수극화')],
+    [{v:'불이 쇠를 녹인다',cls:'wide'}, mk('화극금')],
+    [{v:'쇠가 나무를 벤다',cls:'wide'}, mk('금극목')]
+  ]);
+}
+
+/* ───────── 2단원 ───────── */
+function renderS2(){
+  $('#t2a').innerHTML = tbl(['천간','음양','오행','물상'], [
+    ['甲 갑', mk('양'), mk(chp('木')), mk('큰 나무·숲')],
+    ['乙 을', mk('음'), mk(chp('木')), mk('풀·덩굴')],
+    ['丙 병', mk('양'), mk(chp('火')), mk('태양')],
+    ['丁 정', mk('음'), mk(chp('火')), mk('촛불·등불')],
+    ['戊 무', mk('양'), mk(chp('土')), mk('큰 산·들판')],
+    ['己 기', mk('음'), mk(chp('土')), mk('밭흙·논흙')],
+    ['庚 경', mk('양'), mk(chp('金')), mk('바위·무쇠')],
+    ['辛 신', mk('음'), mk(chp('金')), mk('보석·칼날')],
+    ['壬 임', mk('양'), mk(chp('水')), mk('바다·큰 강')],
+    ['癸 계', mk('음'), mk(chp('水')), mk('이슬·빗방울')]
+  ]);
+  $('#t2b').innerHTML = tbl(['지지','오행','계절','시각','띠'], [
+    ['子 자', mk(chp('水')), mk('겨울'), mk('23–01'), mk('쥐')],
+    ['丑 축', mk(chp('土')), mk('겨울 끝'), mk('01–03'), mk('소')],
+    ['寅 인', mk(chp('木')), mk('봄'), mk('03–05'), mk('호랑이')],
+    ['卯 묘', mk(chp('木')), mk('봄'), mk('05–07'), mk('토끼')],
+    ['辰 진', mk(chp('土')), mk('봄 끝'), mk('07–09'), mk('용')],
+    ['巳 사', mk(chp('火')), mk('여름'), mk('09–11'), mk('뱀')],
+    ['午 오', mk(chp('火')), mk('여름'), mk('11–13'), mk('말')],
+    ['未 미', mk(chp('土')), mk('여름 끝'), mk('13–15'), mk('양')],
+    ['申 신', mk(chp('金')), mk('가을'), mk('15–17'), mk('원숭이')],
+    ['酉 유', mk(chp('金')), mk('가을'), mk('17–19'), mk('닭')],
+    ['戌 술', mk(chp('土')), mk('가을 끝'), mk('19–21'), mk('개')],
+    ['亥 해', mk(chp('水')), mk('겨울'), mk('21–23'), mk('돼지')]
+  ]);
+  $('#t2c').innerHTML = tbl(['천간합','오행','순서'], [
+    ['甲己', mk(chp('土')), mk('1 · 6')],
+    ['乙庚', mk(chp('金')), mk('2 · 7')],
+    ['丙辛', mk(chp('水')), mk('3 · 8')],
+    ['丁壬', mk(chp('木')), mk('4 · 9')],
+    ['戊癸', mk(chp('火')), mk('5 · 10')]
+  ]);
+  $('#t2d').innerHTML = tbl(['삼합','세 글자','중심(왕지)'], [
+    ['火局', mk('寅午戌'), mk('午')],
+    ['水局', mk('申子辰'), mk('子')],
+    ['木局', mk('亥卯未'), mk('卯')],
+    ['金局', mk('巳酉丑'), mk('酉')]
+  ]);
+  $('#t2e').innerHTML = tbl(['방합','세 글자','계절'], [
+    ['木方', mk('寅卯辰'), mk('봄')],
+    ['火方', mk('巳午未'), mk('여름')],
+    ['金方', mk('申酉戌'), mk('가을')],
+    ['水方', mk('亥子丑'), mk('겨울')]
+  ]);
+  $('#t2f').innerHTML = tbl(['육합','오행'], [
+    ['子丑', mk(chp('土'))],
+    ['寅亥', mk(chp('木'))],
+    ['卯戌', mk(chp('火'))],
+    ['辰酉', mk(chp('金'))],
+    ['巳申', mk(chp('水'))],
+    ['午未', mk(chp('土'))]
+  ]);
+}
+
+/* ───────── 3단원 ───────── */
+var WHEEL = ['午','未','申','酉','戌','亥','子','丑','寅','卯','辰','巳'];
+var BRC = {'子':'su','丑':'to','寅':'mok','卯':'mok','辰':'to','巳':'hwa','午':'hwa','未':'to','申':'geum','酉':'geum','戌':'to','亥':'su'};
+var WMODE = 'none';
+var WCAP = {
+  none:'12지지를 계절 순으로 놓은 원도예요. 봄(寅卯辰)은 왼쪽 아래, 여름(巳午未)은 위, 가을(申酉戌)은 오른쪽, 겨울(亥子丑)은 아래예요.',
+  chung:'정반대에 있는 여섯 쌍이 충이에요. 子午 · 丑未 · 寅申 · 卯酉 · 辰戌 · 巳亥.',
+  samhap:'120도씩 떨어진 세 글자가 삼합을 이뤄요. 寅午戌 火 · 申子辰 水 · 亥卯未 木 · 巳酉丑 金.',
+  banghap:'나란히 붙은 같은 계절 세 글자가 방합이에요. 寅卯辰 봄 · 巳午未 여름 · 申酉戌 가을 · 亥子丑 겨울.',
+  hyeong:'寅巳申과 丑戌未는 삼형, 子卯는 상형, 辰午酉亥는 자형이에요.'
+};
+var WBTN = [['none','기본'],['chung','충'],['samhap','삼합'],['banghap','방합'],['hyeong','형']];
+
+function wheelSVG(mode){
+  var C=150, R=104;
+  var ang = function(i){ return (-90 + i*30) * Math.PI/180; };
+  var pt = function(i,r){ var a=ang(i); return [C+r*Math.cos(a), C+r*Math.sin(a)]; };
+  var f = function(n){ return n.toFixed(1); };
+  var s = '<svg class="wheel" viewBox="0 0 300 300" role="img" aria-label="12지지 원도">';
+  s += '<circle cx="150" cy="150" r="121" fill="none" stroke="var(--line)" stroke-width="1.5"/>';
+  s += '<circle cx="150" cy="150" r="70" fill="none" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/>';
+  for(var i=0;i<12;i++){
+    var t1=pt(i,113), t2=pt(i,122);
+    s += '<line x1="'+f(t1[0])+'" y1="'+f(t1[1])+'" x2="'+f(t2[0])+'" y2="'+f(t2[1])+'" stroke="var(--line2)" stroke-width="1.5"/>';
+  }
+  if(mode==='chung'){
+    for(var k=0;k<6;k++){
+      var a1=pt(k,86), a2=pt(k+6,86);
+      s += '<line x1="'+f(a1[0])+'" y1="'+f(a1[1])+'" x2="'+f(a2[0])+'" y2="'+f(a2[1])+'" stroke="var(--seal)" stroke-width="2" stroke-linecap="round" opacity=".9"/>';
+    }
+  }
+  if(mode==='samhap'){
+    var sg = [[8,0,4,'hwa'],[2,6,10,'su'],[7,11,3,'mok'],[5,9,1,'geum']];
+    sg.forEach(function(g){
+      var p = g.slice(0,3).map(function(idx){ return pt(idx,86); });
+      s += '<polygon points="'+p.map(function(q){return f(q[0])+','+f(q[1]);}).join(' ')+'" class="sk-'+g[3]+'" fill="none" stroke-width="2.4" stroke-linejoin="round"/>';
+    });
+  }
+  if(mode==='banghap'){
+    var bg = [[8,9,10,'mok'],[11,0,1,'hwa'],[2,3,4,'geum'],[5,6,7,'su']];
+    bg.forEach(function(g){
+      var a1 = ang(g[0]) - 15*Math.PI/180, a2 = ang(g[2]) + 15*Math.PI/180;
+      var p1 = [C+86*Math.cos(a1), C+86*Math.sin(a1)];
+      var p2 = [C+86*Math.cos(a2), C+86*Math.sin(a2)];
+      s += '<path d="M'+f(p1[0])+' '+f(p1[1])+' A86 86 0 0 1 '+f(p2[0])+' '+f(p2[1])+'" class="sk-'+g[3]+'" fill="none" stroke-width="3" stroke-linecap="round" opacity=".95"/>';
+    });
+  }
+  if(mode==='hyeong'){
+    [[8,11,2],[1,4,7]].forEach(function(g){
+      var p = g.map(function(idx){ return pt(idx,86); });
+      s += '<polygon points="'+p.map(function(q){return f(q[0])+','+f(q[1]);}).join(' ')+'" fill="none" stroke="var(--seal)" stroke-width="2.2" stroke-linejoin="round" opacity=".85"/>';
+    });
+    var z1=pt(6,86), z2=pt(3,86);
+    s += '<line x1="'+f(z1[0])+'" y1="'+f(z1[1])+'" x2="'+f(z2[0])+'" y2="'+f(z2[1])+'" stroke="var(--seal)" stroke-width="2.2" stroke-dasharray="5 4" opacity=".85"/>';
+    [10,0,3,6].forEach(function(idx){
+      var q = pt(idx,R);
+      s += '<circle cx="'+f(q[0])+'" cy="'+f(q[1])+'" r="21" fill="none" stroke="var(--seal)" stroke-width="1.6" stroke-dasharray="3 3" opacity=".8"/>';
+    });
+  }
+  WHEEL.forEach(function(b,i){
+    var p = pt(i,R);
+    s += '<circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="17" fill="var(--card)" class="sk-'+BRC[b]+'" stroke-width="2.4"/>';
+    s += '<text x="'+f(p[0])+'" y="'+f(p[1])+'" text-anchor="middle" dominant-baseline="central">'+b+'</text>';
+  });
+  return s + '</svg>';
+}
+function renderWheel(){
+  $('#wsvg').innerHTML = wheelSVG(WMODE);
+  $('#wcap').textContent = WCAP[WMODE];
+  $$('#wbtns .wbtn').forEach(function(b){
+    var on = b.getAttribute('data-w') === WMODE;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+
+function renderS3(){
+  $('#wbtns').innerHTML = WBTN.map(function(x){
+    return '<button class="wbtn" data-w="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>';
+  }).join('');
+  renderWheel();
+  $('#t3a').innerHTML = tbl(['충','서로의 자리','뜻'], [
+    ['子午', mk('겨울 한복판 ↔ 여름 한복판'), mk('물과 불의 정면 충돌')],
+    ['丑未', mk('겨울 끝 ↔ 여름 끝'), mk('계절이 바뀌는 자리끼리 부딪힘')],
+    ['寅申', mk('봄 시작 ↔ 가을 시작'), mk('뻗음과 결실의 충돌, 이동')],
+    ['卯酉', mk('봄 한복판 ↔ 가을 한복판'), mk('해 뜨는 때와 지는 때')],
+    ['辰戌', mk('봄 끝 ↔ 가을 끝'), mk('土끼리 자리 다툼')],
+    ['巳亥', mk('여름 시작 ↔ 겨울 시작'), mk('뜨거움과 얼음의 충돌')]
+  ]);
+  $('#t3b').innerHTML = tbl(['형','이름','뜻'], [
+    ['寅巳申', mk('무은지형(無恩之刑)'), mk('은혜를 모르고 등지는 형')],
+    ['丑戌未', mk('지세지형(恃勢之刑)'), mk('권세를 믿고 부리는 형')],
+    ['子卯', mk('무례지형(無禮之刑)'), mk('예의 없이 스치는 형')],
+    ['辰午酉亥', mk('자형(自刑)'), mk('스스로를 해치는 형')]
+  ]);
+  $('#t3c').innerHTML = tbl(['구분','짝','뜻'], [
+    [{v:'破 파',cls:'lab'}, mk('子酉 · 卯午 · 辰丑 · 未戌 · 寅亥 · 巳申'), mk('합이 깨짐, 약속이 어긋남')],
+    [{v:'害 해',cls:'lab'}, mk('子未 · 丑午 · 寅巳 · 卯辰 · 酉戌 · 申亥'), mk('뒤에서 은근히 해침, 배신')],
+    [{v:'怨嗔 원진',cls:'lab'}, mk('子未 · 丑午 · 寅酉 · 卯申 · 辰亥 · 巳戌'), mk('이유 없이 서로 미워하는 감정')]
+  ]);
+  $('#t3d').innerHTML = tbl(['관계','읽는 법'], [
+    ['沖 충', mk('자리가 바뀌는 사건 — 이사·이별·변동·수술')],
+    ['刑 형', mk('몸과 관계의 상처 — 구설·소송·다툼')],
+    ['破 파', mk('약한 깨짐 — 일이 어긋나고 마음이 상함')],
+    ['害 해', mk('은근한 방해 — 배신·뒷말')],
+    ['怨嗔 원진', mk('감정의 앙금 — 설명하기 어려운 미움')]
+  ]);
+}
+
+/* ───────── 4단원 ───────── */
+function renderS4(){
+  $('#t4a').innerHTML = tbl(['지지','여기(餘氣)','중기','본기'], [
+    ['子 자', mk('壬'), '—', mk('癸')],
+    ['丑 축', mk('癸'), mk('辛'), mk('己')],
+    ['寅 인', mk('戊'), mk('丙'), mk('甲')],
+    ['卯 묘', mk('甲'), '—', mk('乙')],
+    ['辰 진', mk('乙'), mk('癸'), mk('戊')],
+    ['巳 사', mk('戊'), mk('庚'), mk('丙')],
+    ['午 오', mk('丙'), mk('己'), mk('丁')],
+    ['未 미', mk('丁'), mk('乙'), mk('己')],
+    ['申 신', mk('戊'), mk('壬'), mk('庚')],
+    ['酉 유', mk('庚'), '—', mk('辛')],
+    ['戌 술', mk('辛'), mk('丁'), mk('戊')],
+    ['亥 해', mk('戊'), mk('甲'), mk('壬')]
+  ]);
+  $('#t4b').innerHTML = tbl(['지지','묘고(墓庫)','여기로 남는 기운'], [
+    ['辰 진', mk('水庫'), mk('乙 — 봄 나무')],
+    ['未 미', mk('木庫'), mk('丁 — 여름 불')],
+    ['戌 술', mk('火庫'), mk('辛 — 가을 쇠')],
+    ['丑 축', mk('金庫'), mk('癸 — 겨울 물')]
+  ]);
+}
+
+/* ───────── 5단원 ───────── */
+function renderS5(){
+  $('#t5a').innerHTML = tbl(['오행 관계','음양 같음 (편)', '음양 다름 (정)'], [
+    ['같은 오행 — 비겁', mk('비견'), mk('겁재')],
+    ['내가 생함 — 식상', mk('식신'), mk('상관')],
+    ['내가 극함 — 재성', mk('편재'), mk('정재')],
+    ['나를 극함 — 관성', mk('편관'), mk('정관')],
+    ['나를 생함 — 인성', mk('편인'), mk('정인')]
+  ]);
+  $('#t5b').innerHTML = tbl(['십명','일상어','성향'], [
+    {g:'비겁 — 나와 같은 오행'},
+    ['비견', mk('친구·형제'), mk('자존심, 함께 가기')],
+    ['겁재', mk('경쟁자'), mk('추진력, 승부욕, 재물 다툼')],
+    {g:'식상 — 내가 낳는 오행'},
+    ['식신', mk('먹을복'), mk('여유, 낙천, 요리와 재능')],
+    ['상관', mk('재주·말'), mk('끼, 비판, 창의')],
+    {g:'재성 — 내가 거두는 오행'},
+    ['편재', mk('큰돈'), mk('사업, 활동량, 통이 큼')],
+    ['정재', mk('월급·살림'), mk('꼼꼼, 근면, 안정')],
+    {g:'관성 — 나를 누르는 오행'},
+    ['편관', mk('권한'), mk('강단, 승부, 긴장')],
+    ['정관', mk('직장·명예'), mk('책임, 규칙, 성실')],
+    {g:'인성 — 나를 키우는 오행'},
+    ['편인', mk('엉뚱한 스승'), mk('직관, 전문성, 혼자만의 세계')],
+    ['정인', mk('어머니·공부'), mk('학문, 보호, 인자함')]
+  ]);
+  $('#t5c').innerHTML = tbl(['글자','십성'], [
+    ['甲 갑','비견'], ['乙 을', mk('겁재')], ['丙 병', mk('식신')], ['丁 정', mk('상관')],
+    ['戊 무', mk('편재')], ['己 기', mk('정재')], ['庚 경', mk('편관')], ['辛 신', mk('정관')],
+    ['壬 임', mk('편인')], ['癸 계', mk('정인')]
+  ]);
+}
+
+/* ───────── 6단원 ───────── */
+function renderS6(){
+  $('#t6a').innerHTML = tbl(['순서','이름','뜻'], [
+    ['1', mk('長生 장생'), mk('태어나 처음 숨을 쉼')],
+    ['2', mk('沐浴 목욕'), mk('씻기고 자라며 흔들림')],
+    ['3', mk('冠帶 관대'), mk('관을 쓰고 어른 대접을 받음')],
+    ['4', mk('建祿 건록'), mk('관직에 올라 봉록을 받음')],
+    ['5', mk('帝旺 제왕'), mk('기운이 가장 왕성함')],
+    ['6', mk('衰 쇠'), mk('정점을 지나 조금씩 줄어듦')],
+    ['7', mk('病 병'), mk('기운이 병듦')],
+    ['8', mk('死 사'), mk('움직임이 멈춤')],
+    ['9', mk('墓 묘'), mk('갈무리되어 묻힘')],
+    ['10', mk('絶 절'), mk('끊어져 텅 빔')],
+    ['11', mk('胎 태'), mk('새 기운이 잉태됨')],
+    ['12', mk('養 양'), mk('길러져 나올 준비를 함')]
+  ]);
+  $('#t6b').innerHTML = tbl(['일간','장생','건록','제왕','묘'], [
+    ['甲', mk('亥'), mk('寅'), mk('卯'), mk('未')],
+    ['乙', mk('午'), mk('卯'), mk('寅'), mk('戌')],
+    ['丙', mk('寅'), mk('巳'), mk('午'), mk('戌')],
+    ['丁', mk('酉'), mk('午'), mk('巳'), mk('丑')],
+    ['戊', mk('寅'), mk('巳'), mk('午'), mk('戌')],
+    ['己', mk('酉'), mk('午'), mk('巳'), mk('丑')],
+    ['庚', mk('巳'), mk('申'), mk('酉'), mk('丑')],
+    ['辛', mk('子'), mk('酉'), mk('申'), mk('辰')],
+    ['壬', mk('申'), mk('亥'), mk('子'), mk('辰')],
+    ['癸', mk('卯'), mk('子'), mk('亥'), mk('未')]
+  ]);
+  $('#t6c').innerHTML = tbl(['년간','남자','여자'], [
+    ['양간 (甲丙戊庚壬)', mk('순행'), mk('역행')],
+    ['음간 (乙丁己辛癸)', mk('역행'), mk('순행')]
+  ]);
+  $('#t6d').innerHTML = tbl(['해','간지','띠'], [
+    ['2024', mk('甲辰'), mk('용')],
+    ['2025', mk('乙巳'), mk('뱀')],
+    ['2026', mk('丙午'), mk('말')],
+    ['2027', mk('丁未'), mk('양')]
+  ]);
+  $('#t6e').innerHTML = tbl(['년간','寅월의 천간'], [
+    ['甲己년', mk('丙寅')],
+    ['乙庚년', mk('戊寅')],
+    ['丙辛년', mk('庚寅')],
+    ['丁壬년', mk('壬寅')],
+    ['戊癸년', mk('甲寅')]
+  ]);
+}
+
+/* ───────── 퀴즈 ───────── */
+var QS = [
+  {m:1,q:'오행이 서로 낳아 주는(상생) 순서로 맞는 것은?',
+   o:['목 → 화 → 토 → 금 → 수','목 → 토 → 화 → 수 → 금','수 → 화 → 토 → 금 → 목','목 → 금 → 수 → 화 → 토'],a:0,
+   e:'나무가 타서 불이 되고(목생화), 불이 남긴 재가 흙이 되고(화생토), 흙 속에서 쇠가 나오고(토생금), 쇠에 물방울이 맺히고(금생수), 물이 나무를 키워요(수생목). 상생은 이웃한 오행끼리 이어지는 고리예요.'},
+  {m:1,q:'오행이 서로 누르는(상극) 관계가 아닌 것은?',
+   o:['목극토','토극수','수극금','화극금'],a:2,
+   e:'상극은 한 칸 건너뛴 오행을 누르는 관계예요. 목극토 · 토극수 · 수극화 · 화극금 · 금극목. 수(水)는 금(金)을 누르지 않아요. 금이 오히려 수를 낳아 줍니다.'},
+  {m:1,q:'토(土)의 계절과 방위로 맞는 것은?',
+   o:['봄 · 동쪽','여름 · 남쪽','환절기 · 가운데','겨울 · 북쪽'],a:2,
+   e:'토는 어느 한 계절이 아니라 계절과 계절 사이(환절기), 그리고 가운데를 맡아요. 그래서 辰·未·戌·丑 네 지지가 계절 끝에 자리 잡고 있어요.'},
+  {m:1,q:'수(水)의 색과 수(하도수)로 맞는 것은?',
+   o:['청 · 3·8','적 · 2·7','황 · 5·10','흑 · 1·6'],a:3,
+   e:'목 3·8, 화 2·7, 토 5·10, 금 4·9, 수 1·6이에요. 1과 6은 겨울의 검은 물이에요.'},
+  {m:2,q:'12지지 가운데 11시~13시, 한낮을 뜻하는 지지는?',
+   o:['午','子','卯','酉'],a:0,
+   e:'子는 23~01시 밤의 한복판, 午는 11~13시 낮의 한복판이에요. 卯는 05~07시 해 뜰 때, 酉는 17~19시 해 질 때예요.'},
+  {m:2,q:'천간합 甲己가 만드는 오행은?',
+   o:['土','金','水','木'],a:0,
+   e:'甲己合土 · 乙庚合金 · 丙辛合水 · 丁壬合木 · 戊癸合火. 순서가 여섯 칸 차이 나는 두 글자가 짝을 이뤄요.'},
+  {m:2,q:'寅午戌 세 글자가 모여 이루는 것은?',
+   o:['水局','火局','木局','金局'],a:1,
+   e:'寅午戌은 불의 삼합이에요. 申子辰 수국, 亥卯未 목국, 巳酉丑 금국. 12지지를 원에 놓으면 120도씩 떨어진 세 글자가 한 국을 이뤄요.'},
+  {m:2,q:'다음 중 음(陰)의 성질을 가진 지지는?',
+   o:['子','寅','丑','午'],a:2,
+   e:'子·寅·辰·午·申·戌이 양, 丑·卯·巳·未·酉·亥가 음이에요. 순서대로 하나씩 번갈아 가며 양과 음이 바뀝니다.'},
+  {m:3,q:'子와 午의 관계는?',
+   o:['合','沖','害','破'],a:1,
+   e:'子와 午는 원에서 정확히 반대편, 여섯 칸 떨어진 사이예요. 겨울 한복판과 여름 한복판이 정면으로 부딪히는 충이에요.'},
+  {m:3,q:'寅巳申 세 글자가 이루는 것은?',
+   o:['三合','三刑','方合','六害'],a:1,
+   e:'寅巳申은 무은지형(無恩之刑)이라 부르는 삼형이에요. 巳가 寅을 낳아 주면서도 申과는 합이 되는데, 寅과 申은 원래 충이라 앞뒤가 엇갈리는 자리예요.'},
+  {m:3,q:'子와 未의 관계는?',
+   o:['沖','破','害','合'],a:2,
+   e:'子未는 해(害)예요. 子丑이 합인데 未가 와서 丑을 충하니, 子의 짝을 흔들어 해치는 자리가 돼요.'},
+  {m:3,q:'충(沖)이 생기는 까닭을 가장 잘 설명한 것은?',
+   o:['같은 계절 세 글자가 모이기 때문','12지지를 원에 놓았을 때 정반대에 있는 글자라서','음양이 같기 때문','지장간이 겹치기 때문'],a:1,
+   e:'12지지를 계절 순서로 원에 놓으면 여섯 칸(180도) 건너가 정반대가 돼요. 子午 · 丑未 · 寅申 · 卯酉 · 辰戌 · 巳亥 여섯 쌍이 그래서 충이에요.'},
+  {m:4,q:'寅의 지장간 본기(중심 기운)는?',
+   o:['甲','丙','戊','壬'],a:0,
+   e:'寅은 戊(여기) · 丙(중기) · 甲(본기)예요. 겨울의 토가 조금 남고, 봄볕이 먼저 들어오고, 나무가 중심이에요.'},
+  {m:4,q:'辰의 지장간에 들어 있지 않은 글자는?',
+   o:['乙','癸','戊','辛'],a:3,
+   e:'辰은 乙(여기) · 癸(중기) · 戊(본기)예요. 봄의 나무 기운이 남고, 겨울 물이 아직 남아 있고, 토가 중심이에요. 辛은 가을의 결이에요.'},
+  {m:4,q:'辰·戌·丑·未처럼 土가 본기인 지지가 계절 끝에 놓인 까닭은?',
+   o:['토가 물을 막기 때문','계절이 바뀌는 환절기를 토가 맡기 때문','토는 방위가 없기 때문','천간과 짝이 맞기 때문'],a:1,
+   e:'계절이 딱 끊기지 않고 넘어가는 환절기를 토가 맡아요. 그래서 각 계절의 마지막 지지가 토가 되고, 그 안에 앞 계절 기운이 여기로 남아요.'},
+  {m:4,q:'辰은 무엇을 갈무리하는 墓庫일까?',
+   o:['水','木','火','金'],a:0,
+   e:'辰은 水庫, 未는 木庫, 戌은 火庫, 丑은 金庫예요. 계절의 끝에서 그 기운이 흩어지지 않고 묻혀 있는 자리예요.'},
+  {m:5,q:'甲 일간에게 庚은 어떤 십성?',
+   o:['편관','정관','편재','상관'],a:0,
+   e:'庚은 甲을 극하는 금인데 음양이 같아요(양·양). 나를 극하는데 음양이 같으면 편관, 다르면 정관이에요. 편관은 칠살이라고도 불러요.'},
+  {m:5,q:'甲 일간에게 癸는 어떤 십성?',
+   o:['편인','정인','정재','겁재'],a:1,
+   e:'癸는 甲을 낳아 주는 물(水生木)인데 음양이 달라요(음·양). 나를 생해 주는데 음양이 다르면 정인이에요.'},
+  {m:5,q:'비견과 겁재를 가르는 기준은?',
+   o:['오행이 같은지','음양이 같은지 다른지','지장간의 수','계절'],a:1,
+   e:'같은 오행이면 비견·겁재로 나뉘고, 음양이 같으면 비견, 다르면 겁재예요. 다른 십성도 음양이 같으면 편(偏), 다르면 정(正)이 붙어요.'},
+  {m:5,q:'‘내가 생해 주는 오행’에 해당하는 십성은?',
+   o:['비겁','식상','재성','인성'],a:1,
+   e:'내가 낳아 주는 것이 식신·상관(식상), 내가 거두는 것이 재성, 나를 누르는 것이 관성, 나를 키워 주는 것이 인성이에요.'},
+  {m:6,q:'12운성의 네 번째 단계 建祿(건록)의 뜻은?',
+   o:['태어나 처음 숨을 쉼','관을 쓰고 어른 대접을 받음','관직에 올라 봉록을 받음','기운이 가장 왕성함'],a:2,
+   e:'장생 · 목욕 · 관대 · 건록 · 제왕 순서예요. 건록은 관직에 올라 봉록을 받는 자리, 제왕은 기운의 정점이에요.'},
+  {m:6,q:'甲의 장생지(長生支)는?',
+   o:['亥','寅','卯','未'],a:0,
+   e:'甲은 亥에서 장생해 子 목욕, 丑 관대, 寅 건록, 卯 제왕으로 이어져요. 양간은 순행, 음간은 역행이에요.'},
+  {m:6,q:'양(陽)년에 태어난 남자의 대운은 어느 방향으로 흐를까?',
+   o:['항상 역행','항상 순행','절기에 따라 달라짐','정해져 있지 않음'],a:1,
+   e:'양남음녀는 순행, 음남양녀는 역행이에요. 년간의 음양과 성별로 정해지고, 월주에서 다음 간지(순행) 또는 이전 간지(역행)로 10년씩 옮겨 가요.'},
+  {m:6,q:'2026년 세운(년 간지)은?',
+   o:['乙巳','丙午','丁未','甲辰'],a:1,
+   e:'2024 甲辰, 2025 乙巳, 2026 丙午, 2027 丁未 순서예요. 세운은 양력 1월 1일이 아니라 입춘(2026년 2월 4일 무렵)부터 丙午로 바뀌어요.'}
+];
+var MODNAME = {1:'1 음양오행',2:'2 천간지지',3:'3 형충파해',4:'4 지장간',5:'5 십성',6:'6 대운·세운'};
+var Q = {stage:'home', mode:'all', qs:[], i:0, ans:[], retry:false};
+
+function todayStr(){
+  var d = new Date(), p = function(n){ return (n<10?'0':'')+n; };
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+}
+function pool(mode){ return mode==='all' ? QS.slice() : QS.filter(function(q){return q.m===+mode;}); }
+function bestKey(mode){ return mode==='all' ? 'ss_best_all' : 'ss_best_m'+mode; }
+
+function renderQuiz(){
+  var root = $('#quizRoot');
+  if(Q.stage==='home'){ root.innerHTML = quizHome(); }
+  else if(Q.stage==='q'){ root.innerHTML = quizQ(); }
+  else { root.innerHTML = quizResult(); }
+}
+function quizHome(){
+  var modeBtns = [['all','전체 '+QS.length+'문항']].concat([1,2,3,4,5,6].map(function(m){
+    return [String(m), MODNAME[m].split(' ')[1]+' '+pool(m).length];
+  }));
+  var chips = modeBtns.map(function(x){
+    return '<button class="qchip'+(Q.mode===x[0]?' on':'')+'" data-qmode="'+x[0]+'">'+x[1]+'</button>';
+  }).join('');
+  var list = pool(Q.mode);
+  var b = store.getJSON(bestKey(Q.mode), null);
+  var best = b ? ('최고 '+b.s+' / '+b.t+' · '+b.d) : '아직 기록 없음';
+  var rows = ['all',1,2,3,4,5,6].map(function(m){
+    var r = store.getJSON(bestKey(m), null);
+    var nm = m==='all' ? '전체' : MODNAME[m];
+    return '<div class="bestrow"><span>'+(m==='all'?'전체 '+QS.length+'문항':nm)+'</span><b>'+(r? (r.s+' / '+r.t) : '—')+'</b></div>';
+  }).join('');
+  return ''+
+  '<div class="qchips">'+chips+'</div>'+
+  '<div class="card">'+
+    '<h3>'+ (Q.mode==='all' ? '전체 '+list.length+'문항' : MODNAME[Q.mode]+' · '+list.length+'문항') +'</h3>'+
+    '<p class="note">네 개 중 하나를 고르면 바로 정답과 해설이 나와요. 점수는 이 기기에 저장돼요.</p>'+
+    '<p class="note" style="margin-top:8px"><b>'+best+'</b></p>'+
+    '<button class="btn seal block" id="qStart" style="margin-top:12px">퀴즈 시작</button>'+
+  '</div>'+
+  '<div class="card"><h3>단원별 최고 점수</h3>'+rows+'</div>';
+}
+function startQuiz(mode, subset){
+  Q.mode = mode; Q.qs = subset || pool(mode); Q.i = 0;
+  Q.ans = Q.qs.map(function(){return -1;});
+  Q.retry = !!subset; Q.stage='q';
+  renderQuiz();
+  window.scrollTo(0,0);
+}
+function quizQ(){
+  var q = Q.qs[Q.i];
+  var answered = Q.ans[Q.i] >= 0;
+  var keys = ['①','②','③','④'];
+  var opts = q.o.map(function(t,k){
+    var cls = 'opt';
+    if(answered){
+      if(k===q.a) cls += ' correct';
+      else if(k===Q.ans[Q.i]) cls += ' wrong';
+    }
+    return '<button class="'+cls+'" data-k="'+k+'"'+(answered?' disabled':'')+'>'+
+      '<span class="k">'+keys[k]+'</span><span>'+t+'</span></button>';
+  }).join('');
+  var fb = '';
+  if(answered){
+    var ok = Q.ans[Q.i]===q.a;
+    fb = '<div class="fb" id="fb"><span class="res '+(ok?'y':'n')+'">'+
+      (ok ? '정답이에요' : '아쉬워요 · 정답은 '+keys[q.a])+'</span>'+q.e+'</div>';
+  }
+  var last = Q.i === Q.qs.length-1;
+  var nav = answered
+    ? '<div class="qnav"><button class="btn seal block" data-next="1">'+(last?'결과 보기':'다음 문제')+'</button></div>'
+    : '<div class="qnav small" style="justify-content:center">답을 고르면 해설이 나와요</div>';
+  var pct = Math.round(((Q.i + (answered?1:0)) / Q.qs.length) * 100);
+  return ''+
+  '<div class="qtop"><span class="mod">'+MODNAME[q.m]+'</span><span>'+ (Q.i+1) +' / '+ Q.qs.length +'</span></div>'+
+  '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
+  '<div class="card">'+
+    '<p class="qtext">'+q.q+'</p>'+
+    '<div style="margin-top:12px">'+opts+'</div>'+
+    fb + nav +
+  '</div>';
+}
+function answer(k){
+  if(Q.ans[Q.i] >= 0) return;
+  Q.ans[Q.i] = k;
+  renderQuiz();
+  var fb = $('#fb');
+  if(fb && fb.scrollIntoView) fb.scrollIntoView({block:'nearest', behavior:'smooth'});
+}
+function finishQuiz(){
+  var total = Q.qs.length;
+  var correct = 0;
+  Q.qs.forEach(function(q,i){ if(Q.ans[i]===q.a) correct++; });
+  var isNew = false;
+  if(!Q.retry){
+    var key = bestKey(Q.mode);
+    var prev = store.getJSON(key, null);
+    if(!prev || correct > prev.s){
+      store.setJSON(key, {s:correct, t:total, d:todayStr()});
+      isNew = true;
+    }
+  }
+  Q.stage = 'result';
+  renderQuiz();
+  window.scrollTo(0,0);
+  return {correct:correct,total:total,isNew:isNew};
+}
+function quizResult(){
+  var total = Q.qs.length, correct = 0;
+  var per = {};
+  Q.qs.forEach(function(q,i){
+    per[q.m] = per[q.m] || {c:0,t:0};
+    per[q.m].t++;
+    if(Q.ans[i]===q.a){ correct++; per[q.m].c++; }
+  });
+  var pct = Math.round(correct/total*100);
+  var rank = pct>=90 ? '명리 기초 통달' : pct>=75 ? '튼튼한 기초' : pct>=60 ? '한 번 더 다지기' : '표부터 다시 보기';
+  var modrows = Object.keys(per).sort().map(function(m){
+    return '<div class="modrow"><span>'+MODNAME[m]+'</span><b>'+per[m].c+' / '+per[m].t+'</b></div>';
+  }).join('');
+  var wrongs = Q.qs.map(function(q,i){
+    if(Q.ans[i]===q.a) return '';
+    var keys=['①','②','③','④'];
+    return '<div class="wrongcard"><p class="wq">'+q.q+'</p>'+
+      '<p class="wa"><span class="no">내 답 '+keys[Q.ans[i]]+'</span> · <span class="ok">정답 '+keys[q.a]+' '+q.o[q.a]+'</span></p>'+
+      '<p class="we">'+q.e+'</p></div>';
+  }).join('');
+  var b = store.getJSON(bestKey(Q.mode), null);
+  var bestline = b ? '최고 기록 '+b.s+' / '+b.t+' · '+b.d : '';
+  var retryBtn = wrongs ? '<button class="btn seal block" id="qRetry" style="margin-top:6px">틀린 문제만 다시 풀기</button>' : '';
+  return ''+
+  '<div class="card">'+
+    '<div class="scorebox">'+
+      '<div class="scorebig">'+correct+'<span style="font-size:24px;color:var(--ink2)"> / '+total+'</span></div>'+
+      '<div class="scoresub">'+pct+'점 · '+rank+'</div>'+
+      (bestline ? '<div class="scoresub" style="margin-top:6px">'+bestline+'</div>' : '')+
+    '</div>'+
+    '<div style="margin-top:14px">'+modrows+'</div>'+
+    '<div style="margin-top:14px">'+
+      retryBtn+
+      '<button class="btn block" id="qAgain" style="margin-top:8px">같은 범위 다시 풀기</button>'+
+      '<button class="btn ghost block" id="qHome" style="margin-top:8px">범위 고르기</button>'+
+    '</div>'+
+  '</div>'+
+  (wrongs ? '<div class="card"><h3>틀린 문제 해설</h3>'+wrongs+'</div>' : '<div class="card"><h3>전부 맞았어요</h3><p class="note">이 범위는 완전히 외웠어요. 다른 단원도 확인해 보세요.</p></div>');
+}
+
+/* ───────── 진도 ───────── */
+var DONES = [1,2,3,4,5,6];
+function doneOf(n){ return store.get('ss_done'+n,'0')==='1'; }
+function paintProgress(){
+  var cnt = 0;
+  $('#prog').innerHTML = DONES.map(function(n){
+    var on = doneOf(n);
+    if(on) cnt++;
+    return '<span class="dot'+(on?' on':'')+'" title="'+n+'단원"></span>';
+  }).join('');
+  $('#progtext').textContent = cnt+'/6';
+  $$('[data-done]').forEach(function(b){
+    var n = b.getAttribute('data-done');
+    var d = doneOf(n);
+    b.classList.toggle('done', d);
+    b.textContent = d ? '외운 단원이에요 (누르면 해제)' : '이 단원 외웠어요';
+  });
+}
+function toggleDone(n){
+  var next = doneOf(n) ? '0' : '1';
+  store.set('ss_done'+n, next);
+  paintProgress();
+  if(next==='1'){ 
+    var b = $('[data-done="'+n+'"]');
+    if(b){ b.animate ? b.animate([{transform:'scale(1)'},{transform:'scale(.97)'},{transform:'scale(1)'}],{duration:220}) : null; }
+  }
+}
+
+/* ───────── 탭 ───────── */
+var TABS = [['s1','1','음양오행'],['s2','2','천간지지'],['s3','3','형충파해'],['s4','4','지장간'],['s5','5','십성'],['s6','6','대운·세운'],['s7','7','퀴즈']];
+function buildTabs(){
+  $('#tabs').innerHTML = TABS.map(function(t){
+    return '<button data-go="'+t[0]+'"'+(t[0]==='s7'?' class="qt"':'')+'><span class="n">'+t[1]+'</span>'+t[2]+'</button>';
+  }).join('');
+}
+function go(id){
+  $$('main .tab').forEach(function(s){ s.hidden = (s.id!==id); });
+  $$('#tabs button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-go')===id); });
+  try{ sessionStorage.setItem('ss_tab', id); }catch(e){}
+  if(id==='s7'){ renderQuiz(); }
+  window.scrollTo(0,0);
+}
+
+/* ───────── 이벤트 ───────── */
+document.addEventListener('click', function(ev){
+  var t = ev.target;
+  var tabBtn = t.closest ? t.closest('#tabs button') : null;
+  if(tabBtn){ go(tabBtn.getAttribute('data-go')); return; }
+
+  var maskBtn = t.closest ? t.closest('.maskbtn') : null;
+  if(maskBtn){
+    var sid = maskBtn.getAttribute('data-mask');
+    var sec = document.getElementById(sid);
+    var on = sec.classList.toggle('masked');
+    maskBtn.setAttribute('aria-pressed', on ? 'true':'false');
+    maskBtn.textContent = on ? '정답 보이기' : '정답 가리기';
+    if(!on){ $$('.a.open', sec).forEach(function(a){ a.classList.remove('open'); }); }
+    return;
+  }
+  var cell = t.closest ? t.closest('.a') : null;
+  if(cell){
+    var sec2 = cell.closest('.tab');
+    if(sec2 && sec2.classList.contains('masked')){ cell.classList.toggle('open'); }
+    return;
+  }
+  var db = t.closest ? t.closest('[data-done]') : null;
+  if(db){ toggleDone(db.getAttribute('data-done')); return; }
+
+  var wb = t.closest ? t.closest('.wbtn') : null;
+  if(wb){ WMODE = wb.getAttribute('data-w'); renderWheel(); return; }
+
+  var qm = t.closest ? t.closest('[data-qmode]') : null;
+  if(qm){ Q.mode = qm.getAttribute('data-qmode'); Q.stage='home'; renderQuiz(); return; }
+  if(t.id==='qStart'){ startQuiz(Q.mode); return; }
+  var opt = t.closest ? t.closest('.opt') : null;
+  if(opt && !opt.disabled){ answer(+opt.getAttribute('data-k')); return; }
+  var nx = t.closest ? t.closest('[data-next]') : null;
+  if(nx){
+    if(Q.i < Q.qs.length-1){ Q.i++; renderQuiz(); window.scrollTo(0,0); }
+    else { finishQuiz(); }
+    return;
+  }
+  if(t.id==='qRetry'){
+    var wrong = Q.qs.filter(function(q,i){ return Q.ans[i]!==q.a; });
+    startQuiz(Q.mode, wrong.length?wrong:null);
+    return;
+  }
+  if(t.id==='qAgain'){ startQuiz(Q.mode); return; }
+  if(t.id==='qHome'){ Q.stage='home'; renderQuiz(); return; }
+});
+
+/* ───────── 시작 ───────── */
+buildTabs();
+renderS1(); renderS2(); renderS3(); renderS4(); renderS5(); renderS6();
+paintProgress();
+var startTab = 's1';
+try{ var saved = sessionStorage.getItem('ss_tab'); if(saved && document.getElementById(saved)) startTab = saved; }catch(e){}
+go(startTab);
+</script>
+</body>
+</html>
